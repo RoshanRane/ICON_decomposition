@@ -1,0 +1,54 @@
+# Default-deny: nothing is tracked unless it is whitelisted below. Data, models, logs and
+# outputs (dataset/, output/, *.h5, *.ckpt, *.pth, *.csv ...) therefore can never be committed by accident.
+*
+!*/
+!.gitignore
+!LICENSE
+!NOTICE
+!README.md
+!REPRODUCE.md
+!CITATION.cff
+!environment/**
+!icon/*.py
+!icon_utils/*.py
+!icon_utils/deeprepviz/*.py
+!examples/*.py
+!examples/expected_output.txt
+!tests/*.py
+
+# experiments: scripts, notebooks, docs
+!experiments/_env.sh
+!experiments/*/README.md
+!experiments/*/*.py
+!experiments/*/*.sh
+!experiments/*/*.R
+!experiments/*/*.ipynb
+
+# experiments: per-experiment configs / paper figures / precomputed aggregates (explicit names only)
+!experiments/sim_toybrains/configs/_generate_train_configs.py
+!experiments/sim_toybrains/configs/con2_*_err3.py
+!experiments/sim_toybrains/configs/con2_*_err3_test_all.py
+!experiments/sim_toybrains/figures/toybrains_results.pdf
+!experiments/sim_toybrains/figures/toybrains_results-pqsweep.pdf
+!experiments/sim_toybrains/figures/toybrains_methods-settings.tex
+!experiments/sim_toybrains/figures/toybrains_concept-roles.csv
+!experiments/sim_toybrains/figures/toybrains_model.pdf
+!experiments/melanoma/configs/*.json
+!experiments/melanoma/precomputed/**
+!experiments/melanoma/results/isic_data-dist.pdf
+!experiments/melanoma/results/isic_data-examples.png
+!experiments/melanoma/results/isic_results.pdf
+!experiments/melanoma/results/isic_results_abs.pdf
+!experiments/melanoma/results/isic_results_qual-full.pdf
+!experiments/neuroimaging/configs/*.py
+!experiments/neuroimaging/results/neuro_*
+!experiments/neuroimaging/precomputed/**
+!experiments/neuroimaging/ukb_prep/*.py
+!experiments/neuroimaging/ukb_prep/*.json
+!experiments/neuroimaging/ukb_prep/README.md
+
+# never, even if matched above
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+_env.local.sh

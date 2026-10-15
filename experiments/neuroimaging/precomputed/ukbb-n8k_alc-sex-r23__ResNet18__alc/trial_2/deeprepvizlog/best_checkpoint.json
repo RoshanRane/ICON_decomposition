@@ -1,0 +1,10 @@
+{
+    "ckpt_idx": 0,
+    "ckpt_name": "epoch=1-loss_val=0.68",
+    "metrics": {
+        "BinaryAccuracy_holdout": 0.596308171749115,
+        "BinaryRecall_holdout": 0.6526479721069336,
+        "BinarySpecificity_holdout": 0.5364238619804382,
+        "loss_holdout": 0.6706571578979492
+    }
+}

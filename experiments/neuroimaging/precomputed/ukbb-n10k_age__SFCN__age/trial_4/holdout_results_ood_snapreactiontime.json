@@ -1,0 +1,5 @@
+{
+  "loss_test": 0.2607977092266083,
+  "R2Score_test": 0.7531805038452148,
+  "MeanAbsoluteError_test": 2.8665525913238525
+}

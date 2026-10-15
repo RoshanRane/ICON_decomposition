@@ -1,0 +1,40 @@
+# Environment `icon` (Python 3.12): ICON, explanation backends, Experiments 1 and 3, and the notebooks of all experiments.
+# Versions are those reported by the author's environment (full export in lock/). GPU wheels: CUDA 12.8 build selected below;
+# the author's environment reports torch 2.11.0+cu130 at runtime, both work with NVIDIA driver >= 580.
+#   conda env create -f environment/icon.environment.yml
+name: icon
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - numpy=2.4.3
+  - scipy=1.17.1
+  - pandas=3.0.2
+  - scikit-learn=1.8.0      # ICON needs 1.7-1.8 (private scikit-learn internals); 1.7.2 and 1.8.0 are tested
+  - matplotlib=3.10.9
+  - seaborn=0.13.2
+  - h5py=3.16.0
+  - joblib
+  - statsmodels=0.14.6
+  - pyarrow=25.0.0
+  - tqdm
+  - pillow
+  - pyyaml
+  - pypdf=6.16.2
+  - tabulate
+  - numba
+  - optuna=4.8.0
+  - einops=0.8.2
+  - dcor=0.7
+  - nibabel               # Experiment 3: reading T1 images (experiments/neuroimaging/ukb_prep)
+  - nbformat=5.10.4
+  - nbconvert=7.17.1
+  - ipykernel
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.11.0
+      - torchvision==0.26.0
+      - torchmetrics==1.9.0
+      - lightning==2.6.1
+      - tensorboard==2.21.0

@@ -1,0 +1,9 @@
+{
+    "ckpt_idx": 0,
+    "ckpt_name": "epoch=60-MeanAbsoluteError_val=2.88",
+    "metrics": {
+        "MeanAbsoluteError_holdout": 2.8884785175323486,
+        "R2Score_holdout": 0.7617976665496826,
+        "loss_holdout": 0.23820236325263977
+    }
+}

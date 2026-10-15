@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper (preferred-citation) and, for the exact code version, the Zenodo record."
+title: "ICON decomposition: implementation and analysis code"
+authors:
+  - family-names: Rane
+    given-names: Roshan Prakash
+    email: roshan-prakash.rane@uni-tuebingen.de
+license: Apache-2.0
+repository-code: "https://github.com/RoshanRane/ICON_decomposition"
+version: 1.0.0
+# doi: "10.5281/zenodo.XXXXXXX"   # Zenodo code DOI, to be filled in after the first release
+preferred-citation:
+  type: article
+  title: "ICON decomposition: Auditing neural networks for shortcuts by decomposing layer representations into concepts"
+  authors:
+    - {family-names: Rane, given-names: Roshan Prakash}
+    - {family-names: Simnacher, given-names: Marco}
+    - {family-names: Pfeuffer, given-names: Manuel}
+    - {family-names: Schulz, given-names: Marc-Andre}
+    - {family-names: Siegel, given-names: Nys Tjade}
+    - {family-names: Dreyer, given-names: Maximilian}
+    - {family-names: Pahde, given-names: Frederik}
+    - {family-names: Samek, given-names: Wojciech}
+    - {family-names: Greven, given-names: Sonja}
+    - {family-names: Ritter, given-names: Kerstin}
+  year: 2026
+  url: "https://arxiv.org/abs/2608.26083"
+  notes: "arXiv:2608.26083"

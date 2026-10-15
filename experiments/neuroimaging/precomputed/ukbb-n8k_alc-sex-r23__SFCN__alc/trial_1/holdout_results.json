@@ -1,0 +1,6 @@
+{
+  "loss_test": 0.6627292633056641,
+  "BinaryAccuracy_test": 0.6075441241264343,
+  "BinarySpecificity_test": 0.6430169343948364,
+  "BinaryRecall_test": 0.5713019967079163
+}

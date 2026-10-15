@@ -1,0 +1,24 @@
+ICON components kept: 3
+
+concept  role                            ICON share of Var(H)  probe R2 (5-fold CV)
+y        outcome, used                                  0.111                 0.996
+c1       used (corr. with y)                            0.326                 0.996
+c2       used                                           0.207                 0.995
+c3       unused (corr. with c1)                         0.000                 0.341
+c4       unused (corr. with c2)                         0.000                 0.371
+c5       unused                                         0.000                -0.003
+d        decoy, unused (r=0.6 with y)                   0.000                 0.338
+null1    null                                           0.000                -0.003
+null2    null                                           0.000                -0.006
+null3    null                                           0.000                -0.004
+null4    null                                           0.000                -0.006
+null5    null                                           0.000                -0.014
+null6    null                                           0.000                -0.007
+null7    null                                           0.000                 0.002
+null8    null                                           0.000                -0.011
+null9    null                                           0.000                -0.003
+null10   null                                           0.000                 0.002
+unexplained                                             0.356
+
+shares + unexplained = 1.000000
+OK: the decoy d is decodable (probe R2 > 0.2) but receives < 0.02 of ICON's variance share.

@@ -1,0 +1,22 @@
+python 3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]
+platform Linux-4.18.0-553.168.1.el8_10.x86_64-x86_64-with-glibc2.28
+torch 2.11.0+cu128
+torchvision 0.26.0+cu128
+pytorch-lightning 2.6.1
+scikit-learn 1.7.2
+numpy 2.2.6
+scipy 1.15.3
+pandas 2.3.3
+h5py 3.16.0
+matplotlib 3.10.9
+seaborn 0.13.2
+tqdm 4.67.3
+pyyaml 6.0.3
+numba 0.65.1
+opencv-python 4.13.0.92
+scikit-image 0.25.2
+pillow 12.1.1
+torchmetrics 1.9.0
+nbformat 5.10.4
+zennit 0.4.6
+torch.cuda.is_available True | torch.version.cuda 12.8 | cudnn 91900 | NVIDIA GeForce RTX 2080 Ti

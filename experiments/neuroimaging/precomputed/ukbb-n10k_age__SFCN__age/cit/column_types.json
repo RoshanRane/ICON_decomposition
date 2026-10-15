@@ -1,0 +1,22 @@
+{
+  "concepts": [
+    "Cog-SnapReactionTime",
+    "Dem-Sex",
+    "MH-FrequencyOfAlcoholUse",
+    "PH-BloodPressureSystolic",
+    "SES-EmploymentStatus",
+    "SES-HouseholdIncome",
+    "Sca-DateOfAcquisition",
+    "Sca-ScannerTablePosition"
+  ],
+  "types": {
+    "Cog-SnapReactionTime": "numeric",
+    "Dem-Sex": "factor",
+    "MH-FrequencyOfAlcoholUse": "numeric",
+    "PH-BloodPressureSystolic": "numeric",
+    "SES-EmploymentStatus": "factor",
+    "SES-HouseholdIncome": "numeric",
+    "Sca-DateOfAcquisition": "numeric",
+    "Sca-ScannerTablePosition": "numeric"
+  }
+}

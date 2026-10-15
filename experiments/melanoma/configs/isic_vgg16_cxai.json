@@ -1,0 +1,74 @@
+{
+    "artifacts_file": "dataset/artifact_samples_isic.json",
+    "dataset_name": "isic",
+    "data_paths": [
+        "dataset"
+    ],
+    "batch_size": 64,
+    "dir_precomputed_data": "output/isic_y-lbl-NV__vgg16/trial_0/deeprepvizlog",
+    "model_name": "vgg16",
+    "ckpt_path": "output/isic_y-lbl-NV__vgg16/trial_0/checkpoints/",
+    "class_name": "MEL",
+    "n_classes": 9,
+    "cav_scope": {
+        "band_aid": [
+            1
+        ],
+        "ruler": [
+            1
+        ],
+        "piano_like_ruler": [
+            1
+        ],
+        "red_color": [
+            1
+        ],
+        "white_dots": [
+            1
+        ],
+        "reflection": [
+            4
+        ],
+        "skin_marker": [
+            4
+        ],
+        "microscope": [
+            0
+        ],
+        "timestamp": [
+            0
+        ]
+    },
+    "direction_mode": "signal",
+    "cav_mode": "flatten",
+    "layernames_renaming": {
+        "features.1": "layer1",
+        "features.3": "layer2",
+        "features.6": "layer3",
+        "features.8": "layer4",
+        "features.11": "layer5",
+        "features.13": "layer6",
+        "features.15": "layer7",
+        "features.18": "layer8",
+        "features.20": "layer9",
+        "features.22": "layer10",
+        "features.25": "layer11",
+        "features.27": "layer12",
+        "features.29": "layer13",
+        "features.30": "layer14",
+        "classifier.1": "layer16",
+        "classifier.4": "layer17",
+        "classifier.6": "layer18"
+    },
+    "CXAI_on_layers": [
+        "features.1",
+        "features.8",
+        "features.15",
+        "features.22",
+        "features.30",
+        "classifier.1",
+        "classifier.4",
+        "classifier.6"
+    ],
+    "config_name": "isic__vgg16"
+}

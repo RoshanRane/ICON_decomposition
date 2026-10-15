@@ -1,0 +1,59 @@
+ICON decomposition
+Copyright 2026 Roshan Prakash Rane and contributors
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains no UK Biobank participant-level data, no trained UK Biobank models, and no ISIC images
+other than the example panel in experiments/melanoma/results/isic_data-examples.png.
+
+It includes or adapts the following third-party material.
+
+1. scikit-learn (BSD 3-Clause)
+   icon/icon.py subclasses scikit-learn's private PLS implementation and its NIPALS loop, the rotation computation and
+   the pinv2 compatibility shim follow sklearn/cross_decomposition/_pls.py.
+   Copyright (c) 2007-2025 The scikit-learn developers. All rights reserved.
+
+   Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+   following conditions are met:
+   * Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+     disclaimer.
+   * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+     following disclaimer in the documentation and/or other materials provided with the distribution.
+   * Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote
+     products derived from this software without specific prior written permission.
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+   INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+   DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+   SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+   SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+2. SFCN brain-age network (MIT)
+   icon_utils/DLpipe_models.py (class SFCN) is adapted from https://github.com/ha-ha-ha-han/UKBiobank_deep_pretrain
+   (H. Peng, W. Gong, C. F. Beckmann, A. Vedaldi, S. M. Smith, "Accurate brain age prediction with lightweight deep
+   neural networks", Medical Image Analysis, 2021).
+
+3. 3D ResNets (MIT, Apache-2.0)
+   icon_utils/DLpipe_models.py (ResNet18/34/50 and their blocks) follows the 3D ResNets of MONAI (Apache-2.0,
+   https://github.com/Project-MONAI/MONAI), which are based on K. Hara et al., 3D-ResNets-PyTorch (MIT,
+   https://github.com/kenshohara/3D-ResNets-PyTorch). Pretrained weights are not distributed here.
+
+4. DeepRepViz (Ritter lab)
+   icon_utils/deeprepviz/ evolved from the DeepRepViz backend of the Ritter lab,
+   https://github.com/ritterlab/Deep-confound-control, with contributions by members of the lab (including A. Umesha),
+   used here with their permission.
+
+5. medical-ai-safety (Fraunhofer HHI)
+   The concept-activation-vector (CAV/TCAV) metrics in icon_utils/deeprepviz/metrics.py are adapted from, and
+   Experiment 2 runs on, https://github.com/frederikpahde/medical-ai-safety (F. Pahde, M. Dreyer et al.), used with
+   the authors' permission. Experiment 2 pins the fork https://github.com/RoshanRane/medical-ai-safety at tag
+   icon-v1.0.0, which is not vendored.
+
+6. ToyBrains (GPL-3.0)
+   Experiment 1 uses ToyBrains v1.1.0 (https://github.com/RoshanRane/toybrains, GPL-3.0) as an external dependency;
+   it is not vendored in this repository.
+
+7. ISIC 2019 data (CC BY-NC)
+   Experiment 2 uses the ISIC 2019 challenge training set (https://challenge.isic-archive.com/data/#2019;
+   BCN_20000, HAM10000, MSK). Images are not distributed here, except the example panel noted above, which stays
+   under the original CC BY-NC terms.
