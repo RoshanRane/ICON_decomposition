@@ -10,8 +10,7 @@ share left unexplained. Linear probes and concept activation vectors (CAVs) inst
 concept that is merely correlated with one the network uses is flagged as well. `examples/demo_icon.py` shows the
 difference in a few seconds.
 
-* Code archive (exact release used in the paper): https://doi.org/10.5281/zenodo.XXXXXXX
-* Derived data of the paper (importance scores, concept tables, checkpoints): https://doi.org/10.5281/zenodo.ZZZZZZZ
+* Code archive release and derived data of the paper (importance scores, concept tables, checkpoints) are archived on zenodo. [Link to the zenodo snapshot be found in the paper](https://arxiv.org/abs/2608.26083).
 * License: Apache-2.0 (third-party code: see [NOTICE](NOTICE))
 
 ## Quick start
