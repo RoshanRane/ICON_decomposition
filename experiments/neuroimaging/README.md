@@ -11,7 +11,7 @@ MAE versus a matched random control) and a conditional independence test (CIT).
 |---|---|---|
 | Fig. 5 | `neuro_results.png` | `05_show_results.ipynb` cell 15 |
 | Extended Data, training dynamics + architecture comparison | `neuro_results-diagnostics.png` | `05_show_results.ipynb` cell 19 |
-| Table 1 | `neuro_results-ood.csv`, `neuro_results-ood.tex` | `06_validate_CXAI.ipynb` cell 18 (cells 5, 10, 14, 15, 17 feed it) |
+| Table 1 | `neuro_results-ood.csv`, `neuro_results-ood.tex` | `06_validate_CXAI.ipynb` cell 18 (cells 5, 10, 12, 14, 15, 17 feed it) |
 | Extended Data, OOD vs. control correlations | `neuro_ood-vs-rc-corr.png` | `06_validate_CXAI.ipynb` cell 22 |
 | Extended Data, concept table / correlations | `neuro_data-concepts.tex`, `neuro_data-concept-correlations.png` | `01_prepare_data.ipynb` cells 10 and 12 |
 
@@ -62,7 +62,7 @@ Resources are the `#SBATCH` values; times are from the logs of the reported runs
 | # | Script (`bash ...`) | Purpose | Main inputs | Main outputs | Resources / typical time |
 |---|---|---|---|---|---|
 | 1 | `script_01-prepare-data.sh` (`01_prepare_data.py`, `gen_holdout.py`) | training/test subsets, binge labels, fixed 5k test set | step "Inputs" | `dataset/{,test/}ukbb-n10k_age.h5`, `dataset/{,test/}ukbb-n<N>k-alc-sex-r<rr>.h5`, `dataset/test/ukbb-n5k_age-non-healthy.h5` | CPU 32 / 128 GB / 8 h; ~1 h |
-| 2a | `script_02a-hptune.sh` (optional) | Optuna search of lr, weight decay, scheduler (first fold) | one config | `configs/_optuna_hptune/<config>/best_params.json`; apply with `python 02a_integrate.py <config>` | 1 GPU, 32 CPU / 256 GB / 2 d |
+| 2a | `script_02a-hptune.sh` (optional) | Optuna search of lr, weight decay, scheduler settings (first fold); `02a_integrate.py` applies only lr and weight decay | one config | `configs/_optuna_hptune/<config>/best_params.json`; apply with `python 02a_integrate.py <config>` | 1 GPU, 32 CPU / 256 GB / 2 d |
 | 2b | `script_02b-train.sh` | train one config, one array task per CV trial (default `--array=0-4`), hold-out test | `configs/*.py`, step 1 | `output/<config>/trial_k/{checkpoints,holdout_results.json,val_ids.json}` | 1 A100, 16 CPU / 256 GB / 2 d; 13-155 min per trial |
 | 3 | `script_03-extract-activations.sh` | per-layer activations of the hold-out set (best checkpoint) | step 2 | `output/<config>/trial_k/deeprepvizlog/` | 1 GPU, 8 CPU / 128 GB / 8 h; ~20 min per config |
 | 4 | `script_04-run-backend.sh` | ICON and linear-probe scores per layer | steps 1, 3 | `deeprepvizlog/<ckpt>/metametadata.json`, `best_checkpoint.json` | CPU 32 / 128 GB / 4 h; ~40 min |
@@ -167,7 +167,7 @@ Debug mode (`-d`) trains 5 epochs on 100 participants into `output/<config>__deb
 * **Output folders.** `02b_runDLpipeline.py` deletes the previous `trial_<k>` folder of the trial it (re)runs; all trials of a
   config share `output/<config>/`.
 * **Labels.** The shipped `neuro_results.png` and `neuro_results-diagnostics.png` label the accuracy/MAE printed in their
-  panel titles "Validation"; these are hold-out values (`*_holdout` metrics), which the notebooks now label "Hold-out".
+  panel titles "Validation"; these are hold-out values (`*_holdout` metrics). The notebooks print the same "Validation" label, so regenerated figures match the shipped ones.
 
 ## Third-party code and licences
 

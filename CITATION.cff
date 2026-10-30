@@ -8,10 +8,10 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/RoshanRane/ICON_decomposition"
 version: 1.0.0
-# doi: "10.5281/zenodo.XXXXXXX"   # Zenodo code DOI, to be filled in after the first release
+doi: "10.5281/zenodo.23396044"
 preferred-citation:
   type: article
-  title: "ICON decomposition: Auditing neural networks for shortcuts by decomposing layer representations into concepts"
+  title: "ICON decomposition: Multivariate concept auditing reveals shortcuts that neural networks rely on"
   authors:
     - {family-names: Rane, given-names: Roshan Prakash}
     - {family-names: Simnacher, given-names: Marco}

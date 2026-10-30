@@ -1,11 +1,13 @@
 # Environment `icon-r` (R 4.3.3): Experiment 3, conditional-independence tests (experiments/neuroimaging/07_run_CIT.R).
-#   conda env create -f environment/icon-r.environment.yml && conda activate icon-r && Rscript -e 'install.packages("comets", repos="https://cloud.r-project.org")'
-# The author's environment has comets 0.2-2 (installed from CRAN), ranger 0.17.0, jsonlite 2.0.0, glmnet 4.1-10.
+#   conda env create -f environment/icon-r.environment.yml && conda activate icon-r && Rscript -e 'remotes::install_version("comets", version = "0.2-2", repos = "https://cloud.r-project.org")'
+# comets is pinned to 0.2-2, the version used for the paper (CRAN's current release is newer). The author's environment has comets 0.2-2
+# (installed from CRAN), ranger 0.17.0, jsonlite 2.0.0, glmnet 4.1-10.
 name: icon-r
 channels:
   - conda-forge
 dependencies:
   - r-base=4.3.3
+  - r-remotes
   - r-ranger=0.17.0
   - r-jsonlite=2.0.0
   - r-glmnet=4.1_10

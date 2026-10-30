@@ -1,6 +1,6 @@
 # ICON decomposition
 
-Code for **"ICON decomposition: Auditing neural networks for shortcuts by decomposing layer representations into concepts"**
+Code for **"ICON decomposition: Multivariate concept auditing reveals shortcuts that neural networks rely on"**
 (Rane et al., [arXiv:2608.26083](https://arxiv.org/abs/2608.26083)).
 
 ICON (**I**ndependent canonical **CON**cepts) audits a trained network for shortcut learning. For a layer's activations
@@ -10,7 +10,8 @@ share left unexplained. Linear probes and concept activation vectors (CAVs) inst
 concept that is merely correlated with one the network uses is flagged as well. `examples/demo_icon.py` shows the
 difference in a few seconds.
 
-* Code archive release and derived data of the paper (importance scores, concept tables, checkpoints) are archived on zenodo. [Link to the zenodo snapshot be found in the paper](https://arxiv.org/abs/2608.26083).
+* Code archive of the paper: Zenodo, v1.0.0, [doi:10.5281/zenodo.23396044](https://doi.org/10.5281/zenodo.23396044). The aggregate results behind Experiment 3's figure and table are in
+  `experiments/neuroimaging/precomputed/`; no datasets, activations or model checkpoints are distributed.
 * License: Apache-2.0 (third-party code: see [NOTICE](NOTICE))
 
 ## Quick start
@@ -51,7 +52,7 @@ Three tiers (details and the artifact-to-command map in [REPRODUCE.md](REPRODUCE
 | Tier | What | Needs | Time |
 |---|---|---|---|
 | A | demo + tests | CPU | seconds |
-| B | regenerate the paper's figures and tables from the released derived data | Zenodo archive, CPU | minutes |
+| B | regenerate Experiment 3's Fig. 5 and Table 1 from the aggregate results shipped in git | CPU | minutes |
 | C | full re-run of an experiment (data generation, training, activations, explanation backends) | GPUs, cluster, (UK Biobank access for Exp. 3) | GPU-days; reproduces the results up to training randomness |
 
 | Experiment | Paper | Directory |
@@ -93,7 +94,7 @@ environment/     conda / pip specifications of the three environments
 ## Citation
 ```bibtex
 @article{rane2026icon,
-  title   = {{ICON} decomposition: Auditing neural networks for shortcuts by decomposing layer representations into concepts},
+  title   = {{ICON} decomposition: Multivariate concept auditing reveals shortcuts that neural networks rely on},
   author  = {Rane, Roshan Prakash and Simnacher, Marco and Pfeuffer, Manuel and Schulz, Marc-Andre and Siegel, Nys Tjade and Dreyer, Maximilian and Pahde, Frederik and Samek, Wojciech and Greven, Sonja and Ritter, Kerstin},
   journal = {arXiv preprint arXiv:2608.26083},
   year    = {2026}

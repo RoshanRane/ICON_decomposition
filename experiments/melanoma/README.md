@@ -30,9 +30,9 @@ the microscope images of the 40 % dataset (9 more datasets, used as test sets). 
   git clone --branch icon-v1.0.0 https://github.com/RoshanRane/medical-ai-safety external/medical-ai-safety   # from the repository root
   ```
   `experiments/_env.sh` points `FHHI_REPO` at that directory (override it with the environment variable).
-* **Derived data** (Zenodo archive, DOI in the top-level README), laid out like `dataset/` and `output/` here:
-  27 `metametadata.json`, 19 `concepts_table.csv`, `split_ids.json`, `artifact_samples_isic.json`, the checkpoints
-  (optional). The 10 `training_logs.csv` are in `precomputed/` (git).
+* **Pipeline outputs** (`dataset/` and `output/`, not part of this repository): 27 `metametadata.json`, 19 `concepts_table.csv`,
+  `split_ids.json` (re-created with the snippet in `01_prepare_data.ipynb`, cell 18) and `artifact_samples_isic.json`.
+  The 10 `training_logs.csv` are in `precomputed/` (git).
 
 ## Pipeline
 
@@ -70,10 +70,10 @@ for d in "${FHHI_REPO}"/model_checkpoints/vgg16_*/; do
   cp "$(ls "${d}"*_best.pth | head -1)" "${CK}/$(basename "$d" | sed 's/_/-/g').pth"; done
 ```
 
-## Reproducing the paper's figures only (tier B)
+## Regenerating the paper's figures from the pipeline outputs
 
-CPU only, no GPU, no ISIC images. Download the melanoma part of the Zenodo derived data into this directory so that
-it contains
+CPU only, no GPU, no ISIC images. This needs the outputs of a full re-run (tier C), which are not part of this repository
+(the figures of the paper are shipped in `results/`). `dataset/` and `output/` must contain
 ```
 dataset/concepts_table.csv   dataset/microscope-{10,20,...,90}/concepts_table.csv   dataset/timestamp-on-microscope-{10,...,90}/concepts_table.csv
 output/isic_y-lbl-NV__vgg16/trial_0/deeprepvizlog/<27 folders>/metametadata.json
@@ -97,7 +97,7 @@ source experiments/_env.sh && cd experiments/melanoma
 ```
 1. **Data.** Run `01_prepare_data.ipynb` cells 0-24 in the `icon` environment (kernel started from this
    directory with `FHHI_REPO` set; the `fhhi` environment has the same packages). Before the cell that loads the
-   dataset (cell 20) copy the released `split_ids.json` to `dataset/` (see "Known issues": the split cannot be
+   dataset (cell 20) create `dataset/split_ids.json` with the snippet in cell 18 (see "Known issues": the split cannot be
    re-derived after the removal). Cell 15 modifies the downloaded table in place. Then
    ```bash
    bash script_01a-gen-data_micro.sh && bash script_01b-gen-data_micro+time.sh   # 01b needs dataset/microscope-40 from 01a
@@ -140,7 +140,7 @@ activation extraction (64; unrelated to the training batch size).
 ## Known issues and facts about the code
 
 * **Training is unseeded.** The fork's `model_training/start_training.py` and `train_model.py` never seed torch, numpy
-  or `random`, and the yaml configs carry no seed key: retrained models differ from the released ones, and so do all
+  or `random`, and the yaml configs carry no seed key: retrained models differ from the ones behind the paper, and so do all
   downstream scores. (Only the artifact insertion is seeded: `generate_attacked_dataset.py --seed` defaults to 42.)
   `04b_extract_cavs.py` calls `torch.random.manual_seed(0)`; the CAV types used (`signal`, `logistic`) draw no random numbers.
 * **Batch size.** The fork's yamls say `batch_size: 64`; all reported models were trained with 128: `script_02-train.sh`
@@ -157,8 +157,8 @@ activation extraction (64; unrelated to the training batch size).
   columns, hence no Delta-acc bar for k = 0.
 * **Splits.** `split_ids.json` is the `numpy.random.default_rng(0)` draw (10 % val, then 10 % test) over the original
   25,331 images, restricted afterwards to the 24,536 kept images (2,455 val / 2,459 test). Re-deriving a split after
-  the 795 microscope images are removed gives a different split (only 233 shared validation images), so use the released
-  file; the notebook (cell 18) contains a snippet that reproduces it. All 18 generated datasets copy it.
+  the 795 microscope images are removed gives a different split (only 233 shared validation images), so recreate it with the
+  snippet in the notebook (cell 18), which reproduces the split of the paper. All 18 generated datasets copy it.
 * **k is a probability.** Each eligible image receives the artifact independently, so realised fractions deviate
   (k = 10: 9.3 % of MEL validation and 11.9 % of MEL test images carry the microscope). `microscope-k` tables have 8
   concept columns, `timestamp-on-microscope-k` tables 9 (`timestamp` added).
