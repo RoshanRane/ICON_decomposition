@@ -115,9 +115,9 @@ TEST_PANELS = [
     dict(panel='b', title='Shortcut strength', exp='c', concept='microscope',
          xlabel='microscope in k% of MEL\nsamples in training dataset', hline0=False),
     dict(panel='c', title='Concept–outcome collinearity', exp='a', concept='microscope',
-         xlabel='microscope in k% of MEL\nsamples in auditing dataset', hline0=True),
+         xlabel='microscope in k% of MEL\nsamples in screening dataset', hline0=True),
     dict(panel='d', title='Concept–concept collinearity', exp='b', concept='timestamp',
-         xlabel='timestamp in k% of microscope\nsamples in auditing dataset', hline0=True),
+         xlabel='timestamp in k% of microscope\nsamples in screening dataset', hline0=True),
 ]
 HLINE0_KW = dict(color='#b0b0b0', linewidth=0.8, linestyle='--', zorder=0)
 

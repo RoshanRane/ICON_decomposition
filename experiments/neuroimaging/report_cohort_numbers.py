@@ -22,9 +22,11 @@ print(f"test set in train-site pool: {len(set(test5k) & pool_tr)} | in holdout-s
 for name, s in (("training set", age10k), ("test set", test5k)):
     a = lab(D + 'ukbb-n10k_age.h5', 'age') if name == "training set" else lab(D + 'test/ukbb-n5k_age-non-healthy.h5', 'age')
     print(f"age of {name}: {a.mean():.2f} +- {a.std(ddof=1):.2f}")
-fg = cc['MH-HasICDdiagnosisFG'].astype(float) if 'MH-HasICDdiagnosisFG' in cc else None
-if fg is not None:
-    print(f"test set with an ICD-10 F/G diagnosis: {int(fg.reindex(test5k).sum())}; training set: {int(fg.reindex(age10k).sum())}")
+# ICD-10 exclusion flags (ukb_prep/build_concepts_table.py): any chapter-F diagnosis, or G20/G30/G35/G40-G47,
+# recorded after 2010-01-01. A participant counts once if they have either flag.
+fg = (cc['MH-HasPsychiatricDisorder'].astype(bool) | cc['PH-HasNeurologicalDisease'].astype(bool)).astype(int)
+print(f"participants with an ICD-10 F/G exclusion diagnosis -- test set: {int(fg.reindex(test5k).sum())}; "
+      f"training set: {int(fg.reindex(age10k).sum())}")
 cols = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'precomputed/ukbb-n10k_age__SFCN__age/cit/column_types.json')))['concepts']
 present = [c for c in cols if c in cc.columns]
 print(f"8 CIT concepts present in the concept table: {len(present)}/{len(cols)}; test participants with all of them: {int(cc.reindex(test5k)[present].notna().all(axis=1).sum())}")
