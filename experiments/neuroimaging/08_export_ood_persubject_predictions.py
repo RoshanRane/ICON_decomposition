@@ -1,12 +1,12 @@
-"""Per-subject predictions on the OOD/random-control sets for the 6 OOD-feasible concepts.
+"""Per-subject predictions on the OOD/random-control sets for the 7 OOD-feasible concepts.
 
 Needed for a proper resampling-based test of ΔMAE (bootstrap CI / significance) --
 `02b_runDLpipeline.py`'s `runDLpipelineTest` only ever saves 3 aggregate scalars
 (loss/R2/MAE) per (trial, concept, condition), never per-subject predictions. This
 generalizes the pattern used for the reference test set
-(sfcn_infer_cxai.py) across all 6 concepts x 2 conditions
+(sfcn_infer_cxai.py) across all 7 concepts x 2 conditions
 (ood, randomcontrol) for ONE trial, loading that trial's checkpoint once and reusing it
-across all 12 h5 files (cheaper than reloading per concept/condition).
+across all 14 h5 files (cheaper than reloading per concept/condition).
 
 Usage: python 08_export_ood_persubject_predictions.py <trial_idx>   (0..N_TRIALS-1)
 Output: output/ukbb-n10k_age__SFCN__age/trial_{t}/predictions_{ood|randomcontrol}_{concept}.csv
@@ -33,7 +33,8 @@ from icon_utils.DLpipe_models import SFCN
 MODEL_OUTDIR = 'output/ukbb-n10k_age__SFCN__age'
 OOD_DIR = 'dataset/test_OOD'
 CONCEPT_SHORTNAMES = ['scannertableposition', 'bloodpressuresystolic', 'frequencyofalcoholuse',
-                      'householdincome', 'sex', 'snapreactiontime']
+                      'householdincome', 'sex', 'snapreactiontime',
+                      'dateofacquisition']  # added 2026-12 (ordinal encoding, see nb06 cell 8)
 CONDITIONS = ['ood', 'randomcontrol']
 MODEL_PARAMS = dict(task_type='regression', out_classes=1, debug_print=False, dropout=True)
 CHUNK = 500

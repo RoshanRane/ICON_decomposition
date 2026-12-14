@@ -97,7 +97,9 @@ corresponding files in `results/`.
 
 `precomputed/` contains: `metametadata.json` of the selected checkpoint of every model and trial (25 files; for each trial
 the checkpoint with the lowest `loss_holdout`) plus the three epoch checkpoints 0, 13 and 97 of age trial 1 (28 in total);
-the 25 `best_checkpoint.json`; the 155 `holdout_results*.json` (aggregate metrics: loss, R2/MAE or accuracy/recall/specificity);
+the 25 `best_checkpoint.json`; the 95 `holdout_results*.json` (aggregate metrics: loss, R2/MAE or accuracy/recall/specificity);
+`holdout_balanced_accuracy.json` for the two binge-drinking checkpoints shown in Figs. 5 and the diagnostics figure
+(hold-out balanced accuracy, cached by `05_show_results.ipynb` cell 15 from the per-subject logits);
 `ukbb-n10k_age__SFCN__age/cit/{cit_results.csv,column_types.json}`; and
 `.../ood_bootstrap/bootstrap_results.csv`. Every file holds
 only aggregate numbers: concept-level relevance scores and per-set metrics, no participant-level rows, IDs or predictions.

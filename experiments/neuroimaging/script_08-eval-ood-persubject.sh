@@ -12,11 +12,11 @@
 
 source "${SLURM_SUBMIT_DIR:-$(dirname "$(realpath "$0")")}/../_env.sh"
 
-# Per-subject predictions on the 6 OOD-feasible concepts' OOD/random-control sets, needed
+# Per-subject predictions on the 7 OOD-feasible concepts' OOD/random-control sets, needed
 # for the stratified (age-bin) bootstrap test of ΔMAE -- see
 # 08_export_ood_persubject_predictions.py and 08_bootstrap_delta_mae.py.
 # array index = trial_idx (0..4); each task loads that trial's checkpoint once and runs
-# inference across all 6 concepts x 2 conditions (12 h5 files).
+# inference across all 7 concepts x 2 conditions (14 h5 files).
 #
 # [Debug launcher] Run directly (not via sbatch) to submit:
 #   bash script_08-eval-ood-persubject.sh      → normal run

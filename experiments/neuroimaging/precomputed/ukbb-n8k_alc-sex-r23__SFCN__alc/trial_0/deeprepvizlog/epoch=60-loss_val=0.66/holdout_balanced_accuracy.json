@@ -1,0 +1,6 @@
+{
+ "balanced_accuracy_holdout_pct": 61.19200140290071,
+ "n_holdout": 1246,
+ "threshold": "logit > 0",
+ "source": "data.csv (per-subject hold-out logits)"
+}
